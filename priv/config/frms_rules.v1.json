@@ -1,0 +1,187 @@
+{
+  "schema_tag": "rfir-frms-rules",
+  "version": "1.0.0",
+  "effective_from": "2025-01-01",
+  "context": {
+    "timezone": "Africa/Monrovia",
+    "locales": ["en", "fr"],
+    "source_docs": [
+      {
+        "name": "ICAO Doc 9966 (2nd ed.)",
+        "url": "https://www.icao.int/safety/fatiguemanagement/FRMS%20Tools/Doc%209966.FRMS.2016%20Edition.en.pdf"
+      },
+      {
+        "name": "WOCL Overview",
+        "url": "https://skybrary.aero/articles/window-circadian-low-wocl"
+      }
+    ]
+  },
+  "wocl_window": {
+    "default_start": "01:30",
+    "default_end": "05:29",
+    "local_timezone": true
+  },
+  "duty_limits": {
+    "DP001": {
+      "code": "DP001",
+      "type": "max_single_duty",
+      "value": 12,
+      "unit": "hours",
+      "description": "Maximum single duty period",
+      "description_fr": "Période de service maximale unique"
+    },
+    "DP002": {
+      "code": "DP002",
+      "type": "min_rest_between",
+      "value": 12,
+      "unit": "hours",
+      "description": "Minimum rest between duties",
+      "description_fr": "Repos minimum entre les services"
+    },
+    "DP003": {
+      "code": "DP003",
+      "type": "max_rolling_window",
+      "value": 200,
+      "unit": "hours",
+      "window": 30,
+      "window_unit": "days",
+      "description": "Maximum 200 hours in 30 days",
+      "description_fr": "Maximum 200 heures en 30 jours"
+    },
+    "DP004": {
+      "code": "DP004",
+      "type": "max_consecutive_days",
+      "value": 6,
+      "unit": "days",
+      "description": "Maximum 6 consecutive duty days",
+      "description_fr": "Maximum 6 jours de service consécutifs"
+    },
+    "DP005": {
+      "code": "DP005",
+      "type": "min_recovery_after_consecutive",
+      "value": 60,
+      "unit": "hours",
+      "trigger": 6,
+      "trigger_unit": "days",
+      "description": "60 hours recovery after 6 consecutive days",
+      "description_fr": "60 heures de récupération après 6 jours consécutifs"
+    }
+  },
+  "operational_limits": {
+    "OP001": {
+      "code": "OP001",
+      "type": "max_time_in_position",
+      "value": 120,
+      "unit": "minutes",
+      "description": "Maximum 120 minutes at position",
+      "description_fr": "Maximum 120 minutes au poste"
+    },
+    "OP002": {
+      "code": "OP002",
+      "type": "min_total_breaks",
+      "value": 30,
+      "unit": "minutes",
+      "per_duty": true,
+      "description": "Minimum 30 minutes total breaks",
+      "description_fr": "Minimum 30 minutes de pauses totales"
+    },
+    "OP003": {
+      "code": "OP003",
+      "type": "break_required_after",
+      "value": 120,
+      "unit": "minutes",
+      "description": "Break required after 120 minutes",
+      "description_fr": "Pause requise après 120 minutes"
+    }
+  },
+  "night_duty_limits": {
+    "ND001": {
+      "code": "ND001",
+      "type": "max_single_night",
+      "value": 10,
+      "unit": "hours",
+      "description": "Maximum 10 hours night duty",
+      "description_fr": "Maximum 10 heures de service de nuit"
+    },
+    "ND002": {
+      "code": "ND002",
+      "type": "max_consecutive_nights",
+      "value": 3,
+      "unit": "nights",
+      "description": "Maximum 3 consecutive nights",
+      "description_fr": "Maximum 3 nuits consécutives"
+    },
+    "ND003": {
+      "code": "ND003",
+      "type": "min_recovery_after_night",
+      "value": 48,
+      "unit": "hours",
+      "description": "48 hours recovery after night duty",
+      "description_fr": "48 heures de récupération après service de nuit"
+    }
+  },
+  "on_call_limits": {
+    "OC001": {
+      "code": "OC001",
+      "type": "max_on_calls_per_week",
+      "value": 3,
+      "unit": "periods",
+      "window": 7,
+      "window_unit": "days",
+      "description": "Maximum 3 on-calls in 7 days",
+      "description_fr": "Maximum 3 astreintes en 7 jours"
+    },
+    "OC002": {
+      "code": "OC002",
+      "type": "max_hours_per_on_call",
+      "value": 20,
+      "unit": "hours",
+      "description": "Maximum 20 hours per on-call",
+      "description_fr": "Maximum 20 heures par astreinte"
+    }
+  },
+  "ojti_limits": {
+    "OJ001": {
+      "code": "OJ001",
+      "type": "max_ojti_hours_per_day",
+      "value": 4,
+      "unit": "hours",
+      "description": "Maximum 4 hours OJTI per day",
+      "description_fr": "Maximum 4 heures OJTI par jour"
+    },
+    "OJ002": {
+      "code": "OJ002",
+      "type": "max_ojti_sessions_per_week",
+      "value": 10,
+      "unit": "sessions",
+      "window": 7,
+      "window_unit": "days",
+      "description": "Maximum 10 OJTI sessions per week",
+      "description_fr": "Maximum 10 sessions OJTI par semaine"
+    }
+  },
+  "compliance_codes": [
+    "DP001", "DP002", "DP003", "DP004", "DP005",
+    "OP001", "OP002", "OP003",
+    "ND001", "ND002", "ND003",
+    "OC001", "OC002",
+    "OJ001", "OJ002"
+  ],
+  "severity_mapping": {
+    "DP001": "error",
+    "DP002": "error",
+    "DP003": "critical",
+    "DP004": "error",
+    "DP005": "error",
+    "OP001": "warning",
+    "OP002": "warning",
+    "OP003": "warning",
+    "ND001": "error",
+    "ND002": "critical",
+    "ND003": "critical",
+    "OC001": "warning",
+    "OC002": "warning",
+    "OJ001": "warning",
+    "OJ002": "warning"
+  }
+}
